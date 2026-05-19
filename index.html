@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ភាគទី ២ (សម្រាប់តេស្តលើ CodePen)</title>
+    <style>
+        /* បងអាចកែអក្សរ ទំហំ និងពណ៌អីៗនៅត្រង់ CSS នេះបានតាមចិត្ត */
+        body { font-family: 'Khmer OS Battambang', sans-serif; background: #fff9db; padding: 20px; text-align: center; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #ffe066; color: #333; max-width: 500px; margin: 0 auto; }
+        .profile-box { background: #fff3bf; padding: 15px; border-radius: 5px; margin: 15px 0; font-weight: bold; border-left: 4px solid #f59f00; text-align: left;}
+        button { background: #f59f00; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 15px; font-weight: bold; transition: 0.2s;}
+        button:hover { background: #e67e22; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h3 style="color:#f59f00;">🎮 ស្វាគមន៍មកកាន់ ហ្គេមភាគទី ២</h3>
+        <p style="color:#666; font-size: 13px; margin-top: 5px;">(ស្ថានភាព៖ កំពុងតេស្តសាកល្បងលើ CodePen)</p>
+        
+        <div class="profile-box">
+            <p>👤 ឈ្មោះអ្នកលេង៖ <span id="pName" style="color:#e67e22;">កំពុងរង់ចាំទិន្នន័យ...</span></p>
+            <p style="font-size:12px; color:#777; font-weight:normal; margin-top:5px;">🆔 UID៖ <span id="pUid">...</span></p>
+        </div>
+        
+        <hr style="border:none; border-top:1px solid #ddd; margin: 15px 0;">
+        
+        <div style="text-align:left; background:#f8f9fa; padding:15px; border-radius:5px;">
+            <h4>🎯 ប្រកួតភាគទី ២៖ ហ្គេមដកលេខរហ័ស</h4>
+            <p style="margin: 10px 0; font-weight:bold;">សំណួរ៖ ១០០ - ៤៥ = ?</p>
+            <button onclick="alert('ត្រឹមត្រូវ! កូដភាគ២ ដំណើរការល្អណាស់')">ឆ្លើយកូដភាគទី២</button>
+        </div>
+    </div>
+
+    <script>
+        // ========================================================
+        // ផ្នែកទី ១៖ កូដពិតប្រាកដ (ចាំស្តាប់ការបាញ់ទិន្នន័យពីវេបសាយមេ)
+        // ========================================================
+        window.addEventListener('message', (event) => {
+            const dataFromServer = event.data;
+            // បើមានទិន្នន័យពីម៉ាស៊ីនមេមកមែន វានឹងយកទៅដូរលើអេក្រង់អូតូ
+            if (dataFromServer.uid) {
+                document.getElementById('pName').innerText = dataFromServer.name;
+                document.getElementById('pUid').innerText = dataFromServer.uid;
+            }
+        });
+
+        // ========================================================
+        // ផ្នែកទី ២៖ 🔥 កូដបញ្ឆោតដែលខ្ញុំញាត់ថែមឱ្យ (សម្រាប់តេស្តលើ CodePen)
+        // ========================================================
+        // ពេលបងបើកទំព័រ CodePen នេះភ្លាម រង់ចាំ ១ វិនាទី វានឹងដូរឈ្មោះអូតូឱ្យបងមើលភ្លាម
+        setTimeout(() => {
+            // ពិនិត្យមើល បើឈ្មោះនៅលើអេក្រង់នៅតែជា "កំពុងរង់ចាំទិន្នន័យ..." (មានន័យថាមិនទាន់ភ្ជាប់ជាមួយវេបសាយមេទេ)
+            // នោះវានឹងបាញ់ទិន្នន័យបញ្ឆោតនេះចូលទៅបង្ហាញតែម្តង
+            if (document.getElementById('pName').innerText === "កំពុងរង់ចាំទិន្នន័យ...") {
+                document.getElementById('pName').innerText = "ពិសិដ្ឋ (កូដបញ្ឆោតលើ CodePen)";
+                document.getElementById('pUid').innerText = "TEST-UID-99999-CP-OK";
+                console.log("🔥 ប្រព័ន្ធបានដំណើរការកូដបញ្ឆោត ដើម្បីងាយស្រួលឌីហ្សាញនៅលើ CodePen!");
+            }
+        }, 1000); // ១០០០ គឺស្មើនឹង ១ វិនាទី
+    </script>
+</body>
+</html>
